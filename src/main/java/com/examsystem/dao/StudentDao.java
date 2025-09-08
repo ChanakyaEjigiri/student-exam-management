@@ -11,7 +11,7 @@ public interface StudentDao {
 
     boolean existsByEmail(String email) throws SQLException; // keep this for registration
 
-    boolean saveStudent(Student student) throws SQLException;   // register or update
+    boolean addStudent(Student student) throws SQLException;   // register or update
 
     Optional<Student> loginStudent(String email, String password) throws SQLException;
 

@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -25,11 +26,14 @@ public class StudentDaoImpl implements StudentDao {
 	@Override
 	public boolean existsByEmail(String email) throws SQLException {
 		// TODO Auto-generated method stub
-		return false;
+		String mail=email;
+		String sql="select * from student where email='"+mail+"'";
+		ResultSet result=MySQLConnectionUtils.mySQLResult(sql);
+		return result.next();
 	}
 
 	@Override
-	public boolean saveStudent(Student student) throws SQLException {
+	public boolean addStudent(Student student) throws SQLException {
 		String sql = "INSERT INTO `student` (`studentId`,`name`,`sex`,`age`,`email`, `password`) VALUES (?,?,?,?,?,?)";
 		PreparedStatement ps = null;
 		Connection con = MySQLConnectionUtils.mySQLConnection();
@@ -58,11 +62,15 @@ public class StudentDaoImpl implements StudentDao {
 		con.close();
 		
 		return row>0;
-	}
+	}//
 
 	@Override
 	public Optional<Student> loginStudent(String email, String password) throws SQLException {
 		// TODO Auto-generated method stub
+		String mail=email;
+		String pass=password;
+		String sql="select * from student where email='"+mail+"' and password='"+pass+"'";
+		ResultSet rs=MySQLConnectionUtils.mySQLResult(sql);
 		return Optional.empty();
 	}
 
@@ -74,7 +82,14 @@ public class StudentDaoImpl implements StudentDao {
 
 	@Override
 	public boolean deleteById(String studentId) throws SQLException {
-		// TODO Auto-generated method stub
+		String sql="Delete * from `studentId` where (`studentId`='"+studentId+"')";
+		Connection con=MySQLConnectionUtils.mySQLConnection();
+		
+		Statement statement = con.createStatement();
+		statement.execute(sql);
+
+		statement.close();
+		con.close();
 		return false;
 	}
 

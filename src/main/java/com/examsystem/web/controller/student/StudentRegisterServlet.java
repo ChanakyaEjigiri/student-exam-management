@@ -49,7 +49,7 @@ public class StudentRegisterServlet extends HttpServlet {
         Student student = new Student(name, sex, age, email, password, null);
 
         try {
-            boolean saved = studentDao.saveStudent(student);
+            boolean saved = studentDao.addStudent(student);
 
             if (saved) {
                 request.getRequestDispatcher("/jsp/registerSuccess.jsp").forward(request, response);

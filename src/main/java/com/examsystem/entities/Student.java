@@ -1,6 +1,8 @@
 package com.examsystem.entities;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Student {
 	
@@ -20,14 +22,20 @@ public class Student {
 	private String email;
 	private String password;
 	private LocalDateTime createdAt;
+	private Map<String, String> error = new HashMap<String, String>();
 
+	public void setError(Map<String, String> error) {
+		this.error = error;
+	}
+	public Map<String,String> getError() {	
+		return error;
+	}
 	public LocalDateTime getCreatedAt() {
 		return createdAt;
 	}
 	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
 	}
-
 	public String getName() {
 		return name;
 	}
@@ -64,6 +72,7 @@ public class Student {
 	public void setPassword(String password) {
 		this.password = password;
 	}
+
 
 
 }
